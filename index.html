@@ -57,7 +57,7 @@ footer{background:#1E293B;color:#eee;padding:3rem 5vw}footer h3{color:#f4b860}fo
 <section id="why"><h2>Why Thrive Ladakh</h2><div class="grid" id="whyg"></div></section>
 <section id="experiences"><h2>Culture and heritage</h2><div class="grid" id="expg"></div></section>
 
-<section id="vr"><h2>VR heritage tours</h2><p>Drag to look around each preview and listen to its story. These are illustrated placeholders until 360° footage is filmed.</p><div class="grid" id="vrg"></div></section>
+<section id="vr"><h2>VR heritage tours</h2><p>Watch each heritage preview and listen to its story.</p><div class="grid" id="vrg"></div></section>
 
 <section id="app"><h2>The Thrive Ladakh App</h2><p>Your trip, trail maps and Legacy Passport in one pocket.</p>
 <div class="grid">
@@ -143,11 +143,9 @@ const V=[['Thiksey Monastery','Thiksey rises in tiers on a hill above the Indus,
 const bg=c=>`repeating-linear-gradient(115deg,transparent 0 90px,#0003 90px 180px,transparent 180px 225px),linear-gradient(${c})`;
 $('vrg').innerHTML=V.map((v,i)=>`<div class="card"><div class="scene" style="--g:${bg(v[2])}"></div><h3>${v[0]}</h3><p><button class="btn" onclick="vr(${i})">Launch VR Preview</button> <button class="btn alt" onclick="say(${i})">Play story</button></p></div>`).join('');
 function say(i){if(!window.speechSynthesis)return open_(V[i][0],`<p>${V[i][1]}</p>`);speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(V[i][1]))}
-function vr(i){open_(V[i][0],`<div class="pano" style="--g:${bg(V[i][2])}" tabindex="0" aria-label="Drag or use arrow keys to look around"></div><p>${V[i][1]}</p><p><button class="btn alt" onclick="say(${i})">Play story</button></p>`);
-const el=m.querySelector('.pano');let x=0,last=null;const move=d=>el.style.backgroundPositionX=(x+=d)+'px';
-el.onpointerdown=e=>{last=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(last!==null){move(e.clientX-last);last=e.clientX}};el.onpointerup=el.onpointercancel=()=>last=null;
-el.onkeydown=e=>{if(e.key==='ArrowLeft')move(30);if(e.key==='ArrowRight')move(-30)}}
-m.onclose=()=>window.speechSynthesis&&speechSynthesis.cancel();
+function vr(i){const id=['JeS3mCUb-FA','Zkb9VO_DMYg','Xov7MlN6HQ0','G-g1I5dVRHo'][i];
+open_(V[i][0],`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${V[i][0]} video" style="width:100%;aspect-ratio:16/9;border:0;margin:.8rem 0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://youtu.be/${id}" target="_blank" rel="noopener" style="color:var(--head)">Watch on YouTube</a></p><p>${V[i][1]}</p><p><button class="btn alt" onclick="say(${i})">Play story</button></p>`)}
+m.onclose=()=>{$('mb').innerHTML='';window.speechSynthesis&&speechSynthesis.cancel()};
 
 $('rf').onsubmit=async e=>{e.preventDefault();const f=e.target,out=$('rs'),b=f.querySelector('button');
 if(f.elements.access_key.value.startsWith('YOUR_')){out.textContent='Reviews are not set up yet. Your review was not sent.';return}
@@ -166,6 +164,19 @@ $('feed').innerHTML=S.map((s,i)=>`<div class="card"><div class="scene" style="--
 function share(b){const s='Travel Slowly. Live Locally. Leave Lightly. #ThriveLadakh #TravelSlowly #LeaveLightly';if(navigator.share)navigator.share({text:s}).catch(()=>{});else navigator.clipboard?.writeText(s).then(()=>b.textContent='Copied',()=>open_('Copy this caption',s))}
 
 ['Thrive Ladakh demo check-in DEMO-0001','Thrive Ladakh eco-tip: refill, ask before photos, walk clockwise around stupas','Thrive Ladakh Legacy Passport demo','Thrive Ladakh app: download link coming soon'].forEach((text,i)=>{const el=$('q'+(i+1));try{new QRCode(el,{text,width:130,height:130})}catch(e){el.textContent='QR code unavailable'}});
+</script>
+<canvas id="snow" aria-hidden="true" style="position:fixed;top:0;left:0;pointer-events:none;z-index:20"></canvas>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const c=document.getElementById('snow'),g=c.getContext('2d');let f=[],on=false;
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+const draw=()=>{g.clearRect(0,0,c.width,c.height);f=f.filter(s=>s.a>0);
+for(const s of f){s.t+=.03;s.x+=s.vx+Math.sin(s.t)*.5;s.y+=s.vy;s.rot+=s.spin;s.a-=.006;
+g.save();g.translate(s.x,s.y);g.rotate(s.rot);g.globalAlpha=Math.max(Math.min(s.a,.95),0);g.lineCap='round';
+g.beginPath();for(let k=0;k<6;k++){g.rotate(Math.PI/3);g.moveTo(0,0);g.lineTo(0,-s.r);g.moveTo(0,-s.r*.55);g.lineTo(s.r*.3,-s.r*.82);g.moveTo(0,-s.r*.55);g.lineTo(-s.r*.3,-s.r*.82)}
+g.strokeStyle='rgba(96,150,214,.55)';g.lineWidth=2.6;g.stroke();g.strokeStyle='#fff';g.lineWidth=1.1;g.stroke();g.restore()}
+if(f.length)requestAnimationFrame(draw);else on=false};
+addEventListener('pointermove',e=>{if(f.length<180)for(let i=0;i<1;i++)f.push({x:e.clientX+Math.random()*60-30,y:e.clientY+Math.random()*30-15,vx:Math.random()*.6-.3,vy:.4+Math.random()*.8,r:4+Math.random()*7,a:1.2,t:Math.random()*6,rot:Math.random()*6,spin:Math.random()*.03-.015});if(!on){on=true;requestAnimationFrame(draw)}})}
 </script>
 </body>
 </html>
