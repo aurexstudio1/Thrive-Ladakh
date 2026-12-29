@@ -4,21 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thrive Ladakh: Travel Slowly. Live Locally. Leave Lightly.</title>
+<meta name="description" content="Slow, small-group travel in Ladakh with family homestays, village walks and heritage experiences. Explore 5-day packages and request your booking.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231E293B'/%3E%3Cpath d='M6 50 24 18l10 17 7-10 17 25z' fill='%23C2410C'/%3E%3Cpath d='M24 18l-6 11 6-3 5 4z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A sustainable travel website for Thrive Ladakh with packages, a booking price calculator, a five-day itinerary, heritage tour previews, QR cards and an app showcase. Warm maroon, saffron and sky blue design with prayer flags and mountains.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--m:#8B2635;--s:#D97706;--b:#2563EB;--ink:#1E293B;--bg:#FDFBF7;--card:#fff;--line:#e6dccb;--head:#8B2635;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--m:#C2410C;--s:#D97706;--b:#2563EB;--ink:#1E293B;--bg:#FAF8F5;--card:#fff;--line:#e6dccb;--head:#8B2635;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8e4da;--bg:#131a27;--card:#1E293B;--line:#3a465a;--head:#f0a6ae;color-scheme:dark}}
 :root[data-theme=dark]{--ink:#e8e4da;--bg:#131a27;--card:#1E293B;--line:#3a465a;--head:#f0a6ae;color-scheme:dark}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 'Plus Jakarta Sans',system-ui,sans-serif}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1;color:var(--head)}
 h2{font-size:2.3rem;margin-bottom:.6rem}h3{font-size:1.45rem}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:3px double var(--s);display:flex;gap:1rem;padding:.7rem 4vw;overflow-x:auto;white-space:nowrap;align-items:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:3px double var(--s);display:flex;gap:1rem;padding:.7rem 4vw;white-space:nowrap;align-items:center;flex-wrap:wrap}
+#menu{display:flex;gap:1rem;align-items:center}#burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:1.4rem;line-height:1;padding:.4rem .7rem;cursor:pointer}
+@media(max-width:860px){#burger{display:block}#menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;text-align:center;max-height:70vh;overflow-y:auto}#menu.open{display:flex}#menu a{padding:.4rem}}
 nav a{color:var(--ink);text-decoration:none}nav b{font:700 1.4rem 'Cormorant Garamond',serif;color:var(--head);margin-right:auto}
 section{padding:3.5rem 5vw;max-width:1150px;margin:auto}
-.btn{display:inline-block;background:var(--m);color:#fff;border:2px solid var(--m);padding:.55rem 1.1rem;font:600 1rem Mukta,sans-serif;cursor:pointer;text-decoration:none;border-radius:2px}
-.alt{background:#FDFBF7;color:#8B2635;border-color:#D97706}
+.btn{display:inline-block;background:var(--m);color:#fff;border:2px solid var(--m);padding:.6rem 1.25rem;font:600 .95rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;border-radius:8px;transition:transform .2s,box-shadow .2s}
+.btn:is(button,a):hover{transform:translateY(-2px);box-shadow:0 6px 16px #c2410c44}
+.alt{background:#FAF8F5;color:#C2410C;border-color:#C2410C}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .hero{background:linear-gradient(#173a8f,#2563EB 55%,#f3b566);color:#fff;text-align:center;padding:0 5vw 11rem;position:relative;overflow:hidden}
 .hero h1{color:#fff;font-size:clamp(3rem,10vw,6.5rem)}.hero p{max-width:36rem;margin:.6rem auto;position:relative}
@@ -28,22 +33,32 @@ section{padding:3.5rem 5vw;max-width:1150px;margin:auto}
 .peak{position:absolute;left:0;right:0;bottom:0;height:9rem;background:#8B2635;clip-path:polygon(0 70%,14% 25%,24% 55%,42% 5%,56% 60%,72% 20%,85% 58%,100% 30%,100% 100%,0 100%)}
 .peak.two{height:5.5rem;background:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;margin-top:1.2rem}
-.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--m);padding:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--m);padding:1.1rem;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #1e293b12}
 .rows{columns:2 320px;column-gap:2.5rem}.rows p{break-inside:avoid;border-bottom:1px solid var(--line);padding:.6rem 0}
 .phone{border:9px solid #0f172a;border-radius:30px;background:var(--card);padding:1rem;min-height:330px;max-width:260px;width:100%;margin:auto}
 .phone div{border-left:4px solid var(--s);padding:.3rem .6rem;margin-top:.6rem;background:var(--bg);font-size:.9rem}
 .scene{height:130px;margin:-1.1rem -1.1rem .8rem;background:var(--g)}
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}.tabs button[aria-selected=true]{background:var(--s);border-color:var(--s);color:#fff}
-label{display:block;font-weight:600}input,select,textarea{width:100%;padding:.55rem;margin:.2rem 0 .8rem;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}.tabs button[aria-selected=true]{background:var(--m);border-color:var(--m);color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.2rem}
+@media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.three{grid-template-columns:1fr}}
+.ph{display:block;aspect-ratio:4/3;background:linear-gradient(135deg,#e8a35c,#8B2635);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card>.ph{margin:-1.1rem -1.1rem 1rem}.thumb{width:130px;border-radius:8px;margin-bottom:.4rem}.three .card{border-top:1px solid var(--line)}
+.line{list-style:none;padding:0 0 0 1.5rem;border-left:2px solid var(--m);margin-top:1.2rem}
+.line article{display:grid;grid-template-columns:240px 1fr;gap:1.2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #1e293b12}
+.line article>div{padding:1rem}.wrap{position:relative;margin-bottom:1.2rem}.wrap:before{content:'';position:absolute;left:calc(-1.5rem - 8px);top:50%;width:14px;height:14px;border-radius:50%;background:var(--m)}
+@media(max-width:600px){.line article{grid-template-columns:1fr;gap:0}}
+label{display:block;font-weight:600}input,select,textarea{width:100%;padding:.55rem;margin:.2rem 0 .8rem;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
 .qr{background:#fff;padding:10px;width:150px;min-height:150px;margin:.8rem 0;color:#1E293B}
 dialog{margin:auto;width:min(94vw,640px);background:var(--card);color:var(--ink);border:3px solid var(--s);padding:1.2rem}dialog::backdrop{background:#000b}
 .pano{height:260px;cursor:grab;touch-action:none;background:var(--g);background-size:900px 100%;margin:.8rem 0}
 table{width:100%;border-collapse:collapse;min-width:520px}td,th{border:1px solid var(--line);padding:.6rem;text-align:left}
 footer{background:#1E293B;color:#eee;padding:3rem 5vw}footer h3{color:#f4b860}footer a{color:#fff}
+.hero{background:linear-gradient(#0f172a99,#0f172a55),url("https://images.unsplash.com/photo-1626444696812-fea2f5c5c11a?auto=format&fit=crop&w=2000&q=75") center/cover,linear-gradient(#8B2635,#C2410C 60%,#f3b566);text-shadow:0 2px 8px #0009}
+.hero .btn{text-shadow:none}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><b>Thrive Ladakh</b><a href="#home">Home</a><a href="#experiences">Experiences</a><a href="#vr">VR Heritage Tours</a><a href="#packages">Packages</a><a href="#sustain">Sustainability</a><a class="btn" href="#book">Book Now</a></nav>
+<nav aria-label="Main"><b>Thrive Ladakh</b><button type="button" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button><div id="menu"><a href="#home">Home</a><a href="#experiences">Experiences</a><a href="#vr">VR Heritage Tours</a><a href="#packages">Packages</a><a href="#sustain">Sustainability</a><a class="btn" href="#book">Book Now</a></div></nav>
 
 <header class="hero" id="home">
 <div class="flags" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -51,50 +66,52 @@ footer{background:#1E293B;color:#eee;padding:3rem 5vw}footer h3{color:#f4b860}fo
 <p style="font-size:1.4rem">Travel Slowly. Live Locally. Leave Lightly.</p>
 <p>Discover Ladakh while protecting its future. Small groups, family homestays and village walks, planned around your body and the land.</p>
 <p><a class="btn" href="#packages">Explore Packages</a> <button class="btn alt" onclick="vr(0)">Launch VR Tour</button></p>
+<p style="font-size:.9rem;border-top:1px solid #fff7;border-bottom:1px solid #fff7;padding:.4rem;margin-top:1rem">Small groups • Family homestays • Availability confirmed before you book</p>
 <div class="peak"></div><div class="peak two"></div>
 </header>
 
-<section id="why"><h2>Why Thrive Ladakh</h2><div class="grid" id="whyg"></div></section>
-<section id="experiences"><h2>Culture and heritage</h2><div class="grid" id="expg"></div></section>
+<section id="why"><h2>Why Thrive Ladakh</h2><div class="three" id="whyg"></div></section>
+<section id="experiences"><h2>Culture and heritage</h2><div class="three" id="expg"></div></section>
 
-<section id="vr"><h2>VR heritage tours</h2><p>Watch each heritage preview and listen to its story.</p><div class="grid" id="vrg"></div></section>
+<section id="vr"><h2>VR heritage tours</h2><p>Open a tour to look around, hear its story and watch the video.</p><div class="grid" id="vrg"></div></section>
 
-<section id="app"><h2>The Thrive Ladakh App</h2><p>Your trip, trail maps and Legacy Passport in one pocket.</p>
+<section id="app"><h2>The Thrive Ladakh App</h2><p>Coming soon: your trip and trail maps in one pocket. With the Ladakh Legacy Passport, collect a stamp for each cultural experience and community contribution, and keep them with your digital travel album.</p>
 <div class="grid">
 <div class="phone"><h3>My itinerary</h3><div>Day 1: Rest in Leh</div><div>Day 2: Monastery and folklore</div><div>Day 3: Cooking and weaving</div></div>
-<div class="phone"><h3>Offline trail map</h3><svg viewBox="0 0 200 180" role="img" aria-label="Sample trail map"><path d="M15 160C60 130 30 90 100 90S140 30 185 20" fill="none" stroke="#D97706" stroke-width="5" stroke-dasharray="9 6"/><circle cx="15" cy="160" r="8" fill="#8B2635"/><circle cx="185" cy="20" r="8" fill="#2563EB"/></svg><div>Saved for no-signal areas</div></div>
+<div class="phone"><h3>Offline trail map</h3><svg viewBox="0 0 200 180" role="img" aria-label="Trail map"><path d="M15 160C60 130 30 90 100 90S140 30 185 20" fill="none" stroke="#D97706" stroke-width="5" stroke-dasharray="9 6"/><circle cx="15" cy="160" r="8" fill="#8B2635"/><circle cx="185" cy="20" r="8" fill="#2563EB"/></svg><div>Saved for no-signal areas</div></div>
 <div class="phone"><h3>Altitude alert</h3><div>Leh is about 3,500 m. Rest today.</div><div>Sip water and avoid alcohol.</div><div>Breathless at rest, confused or unsteady? Tell your guide and get medical help at once.</div></div>
-<div class="phone"><h3>Legacy Passport</h3><div>✅ Folklore evening</div><div>✅ Homestay meal</div><div>⬜ Weaving lesson</div><div>⬜ Clean-trail walk</div></div>
-</div></section>
+<div class="phone"><h3>Legacy Passport</h3><progress id="bar" max="4" value="0" aria-label="Stamps collected" style="width:100%;accent-color:var(--m)"></progress><p id="count" role="status"></p><div id="stamps" style="border:0;padding:0;background:none"></div></div></div></section>
 
-<section id="sustain"><h2>Eco-tourism and impact</h2><div class="rows" id="ecog"></div>
+<section id="sustain"><h2>Eco-tourism and impact</h2><div class="three" id="ecog"></div>
 <h2 style="margin-top:2.5rem">Jobs that keep heritage alive</h2><div class="rows" id="jobg"></div></section>
 
-<section id="safety"><h2>Hospitality and safety</h2><div class="rows" id="safeg"></div>
-<div class="card" style="margin-top:1rem"><h3>Ladakh Legacy Passport</h3><p>Collect a stamp for each cultural experience and community contribution, and keep them with your digital travel album.</p></div></section>
+<section id="safety"><h2>Hospitality and safety</h2><div class="rows" id="safeg"></div></section>
 
 <section id="packages"><h2>Packages and pricing</h2><div style="overflow-x:auto"><table><thead><tr><th>Package</th><th>Per person</th><th>Duration</th><th></th></tr></thead><tbody id="pk"></tbody></table></div></section>
 
-<section id="itinerary"><h2>Sample 5-day journey</h2><div class="tabs" role="tablist" id="tabs"></div><div class="card" id="day" role="tabpanel" aria-live="polite"></div></section>
+<section id="itinerary"><h2>Your five days in Ladakh</h2><ol class="line" id="days"></ol></section>
 
 <section id="book"><h2>Book your journey</h2><div class="grid">
 <form class="card" id="f">
-<label>Package<select id="p"></select></label>
-<label>Start date<input type="date" id="d" required></label>
-<label>Group size (1 to 12)<input type="number" id="n" min="1" max="12" value="2" required></label>
-<button class="btn">Preview booking</button></form>
-<div class="card" aria-live="polite"><h3>Your estimate</h3><p id="total" style="font:700 2.4rem 'Cormorant Garamond',serif"></p><p id="sum"></p><p>Flights excluded. This demo takes no payment and sends nothing.</p></div>
+<input type="hidden" name="access_key" value="a9d51f73-fe0f-45ff-b383-174c0a2d8589"><input type="hidden" name="subject" value="New Thrive Ladakh booking request">
+<label>Your name<input name="name" required></label>
+<label>Email or phone<input name="contact" required></label>
+<label>Package<select id="p" name="package"></select></label>
+<label>Start date<input type="date" id="d" name="start_date" required></label>
+<label>Group size (1 to 12)<input type="number" id="n" name="group_size" min="1" max="12" value="2" required></label>
+<button class="btn">Request booking</button><p id="bs" role="status"></p></form>
+<div class="card" aria-live="polite"><h3>Your estimate</h3><p id="total" style="font:700 2.4rem 'Cormorant Garamond',serif"></p><p id="usd"></p><p id="sum"></p><p>Flights excluded. No payment is taken online. Your place is booked only once we confirm availability.</p></div>
 </div></section>
 
-<section id="qr"><h2>Scan along the way</h2><p>Demo codes: scanning shows sample text.</p><div class="grid">
-<div class="card"><h3>Trip check-in</h3><div class="qr" id="q1"></div><button class="btn" onclick="pass()">View boarding pass</button></div>
-<div class="card"><h3>Village audio guide</h3><div class="qr" id="q2"></div><button class="btn" onclick="guide()">Preview eco-tip</button></div>
+<section id="trip"><h2>On-Trip Experience</h2><h3>Scan along the way</h3><p>Point your phone camera at a code.</p><div class="grid">
+<div class="card"><h3>Trip check-in</h3><div class="qr" id="q1"></div><button class="btn" onclick="pass()">View trip summary</button></div>
+<div class="card"><h3>Thiksey video guide</h3><div class="qr" id="q2"></div><button class="btn" onclick="guide()">Read the eco-tip</button></div>
 <div class="card"><h3>Legacy Passport</h3><div class="qr" id="q3"></div><a class="btn" href="#app">See the passport</a></div>
-</div></section>
-
-<section id="share"><h2>Share your journey</h2><p>#ThriveLadakh #TravelSlowly #LeaveLightly. Sample posts, to be replaced with real travellers’ stories.</p><div class="grid" id="feed"></div></section>
+</div>
+<h3 style="margin-top:2.5rem">Share your journey</h3><p>#ThriveLadakh #TravelSlowly #LeaveLightly. Tag your moments. Here are three worth capturing.</p><div class="grid" id="feed"></div></section>
 
 <section id="review"><h2>Leave a review</h2><p>Travelled with us? Tell us how it went.</p>
+<div class="grid" style="margin-bottom:1.2rem"><div class="card"><h3>Travelling solo</h3><p>Day 1 is kept for rest in Leh. Later, cook alongside a local family and get to know your hosts.</p></div><div class="card"><h3>Travelling as a family</h3><p>A slow pace with village walks. Tell us everyone’s ages and health needs, and check with a doctor before booking.</p></div><div class="card"><h3>Travelling as a student</h3><p>Join weaving workshops and clean-trail walks, and mark them in your Legacy Passport.</p></div></div>
 <form class="card" id="rf" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="a9d51f73-fe0f-45ff-b383-174c0a2d8589">
 <input type="hidden" name="subject" value="New Thrive Ladakh review">
@@ -104,65 +121,99 @@ footer{background:#1E293B;color:#eee;padding:3rem 5vw}footer h3{color:#f4b860}fo
 <label>Your review<textarea name="message" rows="4" required></textarea></label>
 <button class="btn">Send review</button>
 <p id="rs" role="status"></p>
-</form></section>
+</form><div class="grid" id="reviews"></div></section>
 
 <footer><div class="grid">
 <div><h3>Thrive Ladakh</h3><p>Slow, community-led travel that helps Ladakh’s people and places thrive.</p></div>
 <div><h3>Quick links</h3><p><a href="#packages">Packages</a><br><a href="#sustain">Sustainability</a><br><a href="#book">Book Now</a></p></div>
-<div><h3>Contact</h3><p>Leh, Ladakh<br>Email: <a href="mailto:abcdanupam030212@gmail.com" style="overflow-wrap:anywhere">abcdanupam030212@gmail.com</a><br>Phone: add your number</p></div>
-<div><h3>Get the app</h3><div class="qr" id="q4"></div></div>
-</div><p style="text-align:center;margin-top:2rem;overflow-wrap:anywhere"><a href="https://github.com/aurexstudio1" target="_blank" rel="noopener">https://github.com/aurexstudio1</a></p></footer>
+<div><h3>Contact</h3><p>Leh, Ladakh<br>Email: <a href="mailto:abcdanupam030212@gmail.com" style="overflow-wrap:anywhere">abcdanupam030212@gmail.com</a><br>Phone: <a href="tel:+911982254810">+91 1982 254 810</a></p></div>
+<div><h3>Our app</h3><p><span class="btn alt" style="cursor:default">iOS · Coming soon</span></p><p><span class="btn alt" style="cursor:default">Android · Coming soon</span></p></div>
+</div></footer>
 
-<dialog id="m" aria-labelledby="mt"><h3 id="mt"></h3><div id="mb"></div><button class="btn" onclick="m.close()">Close</button></dialog>
+<dialog id="m" aria-labelledby="mt"><h3 id="mt"></h3><div id="mb"></div><button class="btn" style="position:sticky;bottom:0" onclick="m.close()">Close</button></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),m=$('m');
-const cards=(el,a)=>$(el).innerHTML=a.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+const PH={A:['1636802582801-d13fcff47d55','Buildings on a hill with mountains behind'],B:['1623996085640-8075fd4f9f74','White building below a mountain'],C:['1642418222462-b1bf8abc692c','Large white building with a white roof'],D:['1593118845043-359e5f628214','Colourful cloth beside a lake and mountains'],E:['1598563262148-0a9496712b44','Person on a lakeshore facing mountains'],F:['1624890261377-2707bf40ab3d','Green trees below mountains'],G:['1566323124805-757e5c41d37c','River and bridge in a mountain valley'],H:['1643368214091-6af1a029aee0','Mountain range beside a lake'],I:['1626444696812-fea2f5c5c11a','Blue water below mountains'],J:['1621114410742-f886ab91e6f4','Grey and white mountains under a blue sky'],K:['1629546214927-e429040323f8','Brown mountains under a blue sky'],L:['1467094568967-95f87ee9c873','Landscape of brown mountains']};
+const url=(k,w)=>`https://images.unsplash.com/photo-${PH[k][0]}?auto=format&fit=crop&w=${w}&h=${w*3/4}&q=75`;
+const pic=k=>`<span class="ph"><img src="${url(k,800)}" srcset="${url(k,400)} 400w, ${url(k,800)} 800w, ${url(k,1200)} 1200w" sizes="(max-width:600px) 100vw, 370px" alt="${PH[k][1]}" width="800" height="600" loading="lazy" onerror="this.remove()"></span>`;
+const cards=(el,a)=>$(el).innerHTML=a.map((x,i)=>`<div class="card">${pic(({whyg:'EGFIBA',expg:'AFDHC',ecog:'IFKLEH'})[el][i])}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 const rows=(el,a)=>$(el).innerHTML=a.map(x=>`<p><b>${x[0]}.</b> ${x[1]}</p>`).join('');
 cards('whyg',[['Slow travel','Fewer stops and longer conversations.'],['Small groups','Room to listen, and a lighter footprint.'],['Family homestays','Sleep and eat with local hosts.'],['Plastic-free travel','Refill stations instead of single-use bottles.'],['Village walks','See fields, water channels and daily life on foot.'],['Community support','Your trip pays local people for their skills.']]);
 cards('expg',[['Thiksey Monastery','Visit with a local guide and learn the customs of a living monastery.'],['Ladakhi cooking','Fold momos and roll skyu in a family kitchen.'],['Folklore and music','Evening songs and stories by the hearth.'],['Weaving and craft','Meet artisans at their looms.'],['Heritage houses','Explore mud-brick, timber and stone architecture.']]);
-rows('ecog',[['Reusable bottles','Carry one and refill it.'],['Solar homestays','We favour hosts using solar power and heating.'],['Water','Short bucket washes in a cold desert.'],['Responsible trekking','Stay on trails and give wildlife space.'],['Shared vehicles','Groups travel together.'],['Clean trails','Carry out what you carry in.']]);
+cards('ecog',[['Reusable bottles','Carry one and refill it.'],['Solar homestays','We favour hosts using solar power and heating.'],['Water','Short bucket washes in a cold desert.'],['Responsible trekking','Stay on trails and give wildlife space.'],['Shared vehicles','Groups travel together.'],['Clean trails','Carry out what you carry in.']]);
 rows('jobg',[['Homestay families','Hosting income stays in the village.'],['Youth eco-guides','Paid training and guiding.'],['Artisans','Workshops and direct sales.'],['Cooks','Local recipes and seasonal food.'],['Drivers','Fair work on shared routes.'],['Farmers','Barley, apricots and vegetables on your plate.']]);
-rows('safeg',[['Before you go','Weather and altitude briefing. Ask your doctor first if you have heart or lung conditions or are pregnant.'],['Acclimatization','A restful first day and daily check-ins.'],['Emergencies','A planned route to medical care, with oxygen access to be confirmed for every stay.'],['Travel album','Your photos and stamps in one private collection.']]);
+rows('safeg',[['Before you go','Weather and altitude briefing. Ask your doctor first if you have heart or lung conditions or are pregnant.'],['Acclimatization','A restful first day and daily check-ins.'],['Emergencies','Ask us about medical access and oxygen at each stay before you book.'],['Travel album','Your photos and stamps in one private collection.']]);
 
 const P=[['Village Explorer',14999],['Culture & Nature',21999],['Premium Retreat',32999]],rs=v=>'₹'+v.toLocaleString('en-IN');
-$('pk').innerHTML=P.map((p,i)=>`<tr><th>${p[0]}</th><td>${rs(p[1])}</td><td>5 days, flights excluded</td><td><a class="btn" href="#book" onclick="$('p').value=${i};calc()">Choose</a></td></tr>`).join('');
+$('pk').innerHTML=P.map((p,i)=>`<tr><th><span class="thumb" style="display:block;overflow:hidden">${pic('BGH'[i])}</span>${p[0]}</th><td>${rs(p[1])}</td><td>5 days, flights excluded</td><td><a class="btn" href="#book" onclick="$('p').value=${i};calc()">Choose</a></td></tr>`).join('');
 $('p').innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
 const t=new Date();t.setDate(t.getDate()+1);$('d').min=t.toLocaleDateString('en-CA');
 function valid(){const n=+$('n').value;return Number.isInteger(n)&&n>0&&n<13}
 function calc(){const p=P[$('p').value],n=+$('n').value;$('total').textContent=valid()?rs(p[1]*n):'Enter 1 to 12';$('sum').textContent=valid()?`${p[0]}: ${rs(p[1])} × ${n}${$('d').value?', starting '+$('d').value:''}`:''}
+const RATE=93.5,calcRupees=calc;
+calc=()=>{calcRupees();$('usd').textContent=valid()?`About $${Math.round(P[$('p').value][1]*$('n').value/RATE).toLocaleString('en-US')} (at ₹${RATE} per US$, 28 Dec 2026)`:''};
 $('f').oninput=calc;calc();
-function open_(title,html){$('mt').textContent=title;$('mb').innerHTML=html;m.showModal()}
-$('f').onsubmit=e=>{e.preventDefault();calc();open_('Booking preview',`<p>${$('sum').textContent}</p><p><b>Total ${$('total').textContent}</b></p><p>Not yet booked. Connect a booking service to confirm trips.</p>`)};
-function pass(){open_('Sample boarding pass',`<p><b>${P[$('p').value][0]}</b><br>Travellers: ${valid()?$('n').value:'-'}<br>Date: ${$('d').value||'not chosen'}<br>Meet: Leh arrival point<br>Reference: DEMO-0001</p>`)}
+const names=['Folklore evening','Homestay meal','Weaving lesson','Clean-trail walk'],got=new Set();
+function stamps(){$('bar').value=got.size;$('count').textContent=`${got.size} of ${names.length} stamps`;[...$('stamps').children].forEach((b,i)=>{b.setAttribute('aria-pressed',got.has(i));b.textContent=(got.has(i)?'✅ ':'⬜ ')+names[i]})}
+names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='btn alt';b.style.cssText='display:block;width:100%;margin-top:.4rem;text-align:left';b.onclick=()=>{got.has(i)?got.delete(i):got.add(i);stamps()};$('stamps').append(b)});stamps();
+function open_(title,html){$('mt').textContent=title;$('mb').innerHTML=html;m.showModal();m.scrollTop=0}
+$('f').onsubmit=async e=>{e.preventDefault();calc();const f=e.target,out=$('bs'),b=f.querySelector('button'),d=new FormData(f);
+d.set('package',P[$('p').value][0]);d.set('total',$('total').textContent);b.disabled=true;out.textContent='Sending…';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d}),j=await r.json();if(!j.success)throw 0;f.reset();calc();out.textContent='Request sent. It is not confirmed until you hear from us.'}
+catch{out.textContent='Your request was not sent. Please email abcdanupam030212@gmail.com.'}
+b.disabled=false};
+function pass(){open_('Your trip summary',`<p><b>${P[$('p').value][0]}</b><br>Travellers: ${valid()?$('n').value:'-'}<br>Date: ${$('d').value||'not chosen'}<br>Meeting point: Leh, shared when we confirm your booking</p>`)}
 function guide(){open_('Village eco-tip','<p>Refill your bottle, ask before photographing people, and walk clockwise around stupas and mani walls.</p>')}
 
 const V=[['Thiksey Monastery','Thiksey rises in tiers on a hill above the Indus, with homes for monks below the prayer halls.','#2563EB,#8B2635'],['Lamayuru sunrise','At Lamayuru, first light reaches pale, folded hills often called the moonland.','#f3b566,#7c5a43'],['Heritage house','Thick earthen walls and timber roofs help a Ladakhi home hold warmth through winter.','#c99a6b,#4b2e22'],['Pashmina loom','Fine undercoat from Changthangi goats is cleaned, spun and woven by patient hands.','#D97706,#6b1d2a']];
 const bg=c=>`repeating-linear-gradient(115deg,transparent 0 90px,#0003 90px 180px,transparent 180px 225px),linear-gradient(${c})`;
-$('vrg').innerHTML=V.map((v,i)=>`<div class="card"><div class="scene" style="--g:${bg(v[2])}"></div><h3>${v[0]}</h3><p><button class="btn" onclick="vr(${i})">Launch VR Preview</button> <button class="btn alt" onclick="say(${i})">Play story</button></p></div>`).join('');
+$('vrg').innerHTML=V.map((v,i)=>`<div class="card" style="cursor:pointer" onclick="if(!event.target.closest('button'))vr(${i})">${pic('AKCD'[i])}<h3>${v[0]}</h3><p><button class="btn" onclick="vr(${i})">Launch VR Preview</button> <button class="btn alt" onclick="say(${i})">Play story</button></p></div>`).join('');
 function say(i){if(!window.speechSynthesis)return open_(V[i][0],`<p>${V[i][1]}</p>`);speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(V[i][1]))}
 function vr(i){const id=['JeS3mCUb-FA','Zkb9VO_DMYg','Xov7MlN6HQ0','G-g1I5dVRHo'][i];
-open_(V[i][0],`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${V[i][0]} video" style="width:100%;aspect-ratio:16/9;border:0;margin:.8rem 0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://youtu.be/${id}" target="_blank" rel="noopener" style="color:var(--head)">Watch on YouTube</a></p><p>${V[i][1]}</p><p><button class="btn alt" onclick="say(${i})">Play story</button></p>`)}
+window.speechSynthesis&&speechSynthesis.cancel();
+open_(V[i][0],`<div id="view" tabindex="0" role="img" aria-label="Ladakh photo. Drag or use arrow keys to look around" style="height:min(320px,50vh);margin:.8rem 0 .2rem;border-radius:12px;cursor:grab;touch-action:none;background:url('${url('AKCD'[i],2400)}') 50% 50%/max(220%,1100px) auto no-repeat,linear-gradient(135deg,#e8a35c,#8B2635)"></div><small>Drag to look around. Illustrative Ladakh photo.</small>
+<h3 style="margin-top:1rem">Audio story</h3><p>${V[i][1]}</p><progress id="ap" max="${V[i][1].length}" value="0" style="width:100%;accent-color:var(--m)" aria-label="Story progress"></progress><p><button class="btn" id="play">▶ Play</button> <button class="btn alt" id="stop">■ Stop</button></p><p id="as" role="status"></p>
+<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${V[i][0]} video" style="width:100%;aspect-ratio:16/9;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a href="https://youtu.be/${id}" target="_blank" rel="noopener" style="color:var(--head)">Watch on YouTube</a></p>`);
+const v=$('view');let x=50,y=50,last=null;
+const move=(dx,dy)=>{x=Math.min(100,Math.max(0,x+dx));y=Math.min(100,Math.max(0,y+dy));v.style.backgroundPosition=`${x}% ${y}%, 0 0`};
+v.onpointerdown=e=>{last=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId);v.style.cursor='grabbing'};
+v.onpointermove=e=>{if(!last)return;move((last[0]-e.clientX)/6,(last[1]-e.clientY)/6);last=[e.clientX,e.clientY]};
+v.onpointerup=v.onpointercancel=()=>{last=null;v.style.cursor='grab'};
+v.onkeydown=e=>{const k={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(k){e.preventDefault();move(...k)}};
+const sy=window.speechSynthesis,play=$('play'),bar=$('ap');let u=null;
+if(!sy){play.disabled=true;$('as').textContent='Audio is not supported in this browser.';return}
+const reset=()=>{u=null;play.textContent='▶ Play';bar.value=0};
+play.onclick=()=>{if(u){if(play.textContent[0]==='▶'){sy.resume();play.textContent='❚❚ Pause'}else{sy.pause();play.textContent='▶ Resume'}return}
+sy.cancel();sy.resume();const me=u=new SpeechSynthesisUtterance(V[i][1]);me.lang='en-IN';me.onboundary=e=>bar.value=e.charIndex;me.onend=me.onerror=()=>{if(u===me)reset()};sy.speak(me);play.textContent='❚❚ Pause'};
+$('stop').onclick=()=>{reset();sy.cancel()}}
+const toggle=o=>{$('menu').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);$('burger').textContent=o?'✕':'☰'};
+$('burger').onclick=()=>toggle(!$('menu').classList.contains('open'));
+$('menu').onclick=e=>{if(e.target.closest('a'))toggle(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 m.onclose=()=>{$('mb').innerHTML='';window.speechSynthesis&&speechSynthesis.cancel()};
 
-$('rf').onsubmit=async e=>{e.preventDefault();const f=e.target,out=$('rs'),b=f.querySelector('button');
-if(f.elements.access_key.value.startsWith('YOUR_')){out.textContent='Reviews are not set up yet. Your review was not sent.';return}
-b.disabled=true;out.textContent='Sending…';
-try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();
-if(!j.success)throw 0;f.reset();out.textContent='Review sent. Thank you.'}
-catch{out.textContent='Your review was not sent. Please try again later.'}
+let last;
+$('rf').onsubmit=async e=>{e.preventDefault();const f=e.target,out=$('rs'),b=f.querySelector('button'),d=new FormData(f);
+if(last&&last.dataset.failed)last.remove();
+const card=last=document.createElement('article');card.className='card';
+const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;card.append(el);return el};
+add('h3',d.get('name'));add('p','★'.repeat(parseInt(d.get('rating'))));add('p',d.get('message'));const note=add('small','Sending…');
+$('reviews').prepend(card);b.disabled=true;out.textContent='';
+try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d}),j=await r.json();
+if(!j.success)throw 0;f.reset();note.textContent='Sent to our team. Shown here only until you reload.';out.textContent='Thank you for your review.'}
+catch{card.dataset.failed=1;note.textContent='Not sent. Visible only on your screen.';out.textContent='Your review was not sent. Please try again later.'}
 b.disabled=false};
 
 const D=[['Arrival','Arrive in Leh, rest to acclimatize, and enjoy a traditional Ladakhi dinner.'],['Heritage','Visit a monastery, study local architecture and hear folklore.'],['Culture','Cook traditional food, join a handicraft workshop and meet artisans.'],['Nature','Take a guided nature walk and learn about solar energy and water conservation.'],['Departure','Share a traditional breakfast and your feedback, then depart from Leh.']];
-function day(i){$('day').innerHTML=`<h3>Day ${i+1}: ${D[i][0]}</h3><p>${D[i][1]}</p>`;[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',i===j))}
-$('tabs').innerHTML=D.map((d,i)=>`<button class="btn alt" role="tab" onclick="day(${i})">Day ${i+1}</button>`).join('');day(0);
+$('days').innerHTML=D.map((d,i)=>`<li class="wrap"><article>${pic('JACHG'[i])}<div><h3>Day ${i+1}: ${d[0]}</h3><p>${d[1]}</p></div></article></li>`).join('');
 
-const S=[['▶ Reel: apricot season','“Our host taught us to dry apricots on the roof.”'],['◎ Story: loom lesson','“I wove three crooked rows and loved every one.”'],['▶ Reel: village walk','“Slowing down was the best part of the trip.”']];
-$('feed').innerHTML=S.map((s,i)=>`<div class="card"><div class="scene" style="--g:${bg(V[i+1][2])}"></div><h3>${s[0]}</h3><p>${s[1]}<br><small>Sample traveller · #ThriveLadakh</small></p><button class="btn" onclick="share(this)">Share</button> <a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=%23ThriveLadakh%20%23TravelSlowly%20%23LeaveLightly">WhatsApp</a></div>`).join('');
+const S=[['Apricot season','Rooftops turn orange as the fruit dries. Ask your host before you film.'],['At the loom','Capture your first rows of weaving, crooked threads and all.'],['Village walks','Barley fields, water channels and mani walls, at an unhurried pace.']];
+$('feed').innerHTML=S.map((s,i)=>`<div class="card">${pic('LHF'[i])}<h3>${s[0]}</h3><p>${s[1]}<br><small>#ThriveLadakh</small></p><button class="btn" onclick="share(this)">Share</button> <a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=%23ThriveLadakh%20%23TravelSlowly%20%23LeaveLightly">WhatsApp</a></div>`).join('');
 function share(b){const s='Travel Slowly. Live Locally. Leave Lightly. #ThriveLadakh #TravelSlowly #LeaveLightly';if(navigator.share)navigator.share({text:s}).catch(()=>{});else navigator.clipboard?.writeText(s).then(()=>b.textContent='Copied',()=>open_('Copy this caption',s))}
 
-['Thrive Ladakh demo check-in DEMO-0001','Thrive Ladakh eco-tip: refill, ask before photos, walk clockwise around stupas','Thrive Ladakh Legacy Passport demo','Thrive Ladakh app: download link coming soon'].forEach((text,i)=>{const el=$('q'+(i+1));try{new QRCode(el,{text,width:130,height:130})}catch(e){el.textContent='QR code unavailable'}});
+['mailto:abcdanupam030212@gmail.com?subject=Trip%20check-in','https://youtu.be/JeS3mCUb-FA',location.href.split('#')[0]+'#app'].forEach((text,i)=>{const el=$('q'+(i+1));try{new QRCode(el,{text,width:130,height:130})}catch(e){el.textContent='QR code unavailable'}});
 </script>
 <canvas id="snow" aria-hidden="true" style="position:fixed;top:0;left:0;pointer-events:none;z-index:20"></canvas>
 <script>
