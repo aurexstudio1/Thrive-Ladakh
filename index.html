@@ -221,12 +221,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const c=document.getElementById('snow'),g=c.getContext('2d');let f=[],on=false;
 const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
 const draw=()=>{g.clearRect(0,0,c.width,c.height);f=f.filter(s=>s.a>0);
-for(const s of f){s.t+=.03;s.x+=s.vx+Math.sin(s.t)*.5;s.y+=s.vy;s.rot+=s.spin;s.a-=.006;
-g.save();g.translate(s.x,s.y);g.rotate(s.rot);g.globalAlpha=Math.max(Math.min(s.a,.95),0);g.lineCap='round';
+for(const s of f){s.t+=.03;s.x+=s.vx+Math.sin(s.t)*.5;s.y+=s.vy;s.rot+=s.spin;s.a-=.012;
+g.save();g.translate(s.x,s.y);g.rotate(s.rot);g.globalAlpha=Math.max(Math.min(s.a,.55),0);g.lineCap='round';
 g.beginPath();for(let k=0;k<6;k++){g.rotate(Math.PI/3);g.moveTo(0,0);g.lineTo(0,-s.r);g.moveTo(0,-s.r*.55);g.lineTo(s.r*.3,-s.r*.82);g.moveTo(0,-s.r*.55);g.lineTo(-s.r*.3,-s.r*.82)}
 g.strokeStyle='rgba(96,150,214,.55)';g.lineWidth=2.6;g.stroke();g.strokeStyle='#fff';g.lineWidth=1.1;g.stroke();g.restore()}
 if(f.length)requestAnimationFrame(draw);else on=false};
-addEventListener('pointermove',e=>{if(f.length<180)for(let i=0;i<1;i++)f.push({x:e.clientX+Math.random()*60-30,y:e.clientY+Math.random()*30-15,vx:Math.random()*.6-.3,vy:.4+Math.random()*.8,r:4+Math.random()*7,a:1.2,t:Math.random()*6,rot:Math.random()*6,spin:Math.random()*.03-.015});if(!on){on=true;requestAnimationFrame(draw)}})}
+addEventListener('pointermove',e=>{if(f.length<50&&Math.random()<.35)for(let i=0;i<1;i++)f.push({x:e.clientX+Math.random()*60-30,y:e.clientY+Math.random()*30-15,vx:Math.random()*.6-.3,vy:.4+Math.random()*.8,r:3+Math.random()*4,a:.9,t:Math.random()*6,rot:Math.random()*6,spin:Math.random()*.03-.015});if(!on){on=true;requestAnimationFrame(draw)}})}
 </script>
 </body>
 </html>
