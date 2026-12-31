@@ -1,0 +1,41 @@
+{
+  "id": "/Thrive-Ladakh/",
+  "name": "Thrive Ladakh",
+  "short_name": "Thrive Ladakh",
+  "description": "Travel Slowly. Live Locally. Leave Lightly.",
+  "lang": "en",
+  "start_url": "/Thrive-Ladakh/",
+  "scope": "/Thrive-Ladakh/",
+  "display": "standalone",
+  "background_color": "#F6F5F0",
+  "theme_color": "#1D2B36",
+  "categories": [
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
